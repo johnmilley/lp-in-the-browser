@@ -20,7 +20,7 @@ and iTunes at a small HTTPS forwarder in the guest (`guest/lp-net-proxy.py`, wit
 only that VM trusts), which hands each request to the page as plain HTTP; the page fetches the
 real URL (`site/src/net.ts`; both services allow cross-origin requests). lp runs unmodified.
 
-Visitors click **Start lp**: the page downloads a prebuilt Linux disk (77 MB, cached by the
+Visitors click **Start lp**: the page downloads a prebuilt Linux disk (about 80 MB, cached by the
 browser afterwards), boots, and lp's window appears after a few seconds. Nothing is stored:
 every visit starts from a fresh copy of the disk.
 
@@ -52,7 +52,7 @@ GStreamer. Under Wayland, Qt widgets draw in software into shared memory, so `bu
 deletes those files. Qt's GUI library still links `libGLESv2` → Mesa's `libgallium` → LLVM,
 and musl resolves every symbol at load time, so `libgallium` is replaced by a generated stub
 that defines the same symbols (they're never called). The build `ldd`-checks everything lp
-loads and fails if a library is missing. Result: 236 MB on disk, 77 MB gzipped.
+loads and fails if a library is missing. Result: about 240 MB on disk, 80 MB gzipped (GitHub Pages allows 100 MB per file).
 
 ## Limits
 

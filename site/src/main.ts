@@ -47,7 +47,7 @@ function fail(title: string, detail: string) {
 $("help-btn").onclick = () => { help.hidden = !help.hidden; };
 $("help-close").onclick = () => { help.hidden = true; };
 
-// The disk template, with progress (77 MB; the browser's HTTP cache keeps it for next time).
+// The disk template, with progress (about 80 MB; the browser's HTTP cache keeps it for next time).
 async function download(url: string): Promise<Uint8Array> {
 	const res = await fetch(url);
 	if (!res.ok || !res.body) throw new Error(`${url}: HTTP ${res.status}`);
