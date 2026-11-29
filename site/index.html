@@ -13,6 +13,7 @@
 		<span class="tag">a Python + Qt desktop music player, running on real Linux in this tab</span>
 		<span class="spacer"></span>
 		<span id="status"></span>
+		<button id="sound" class="btn primary" hidden>🔈 Tap for sound</button>
 		<button id="restart" class="btn" hidden>Restart lp</button>
 		<button id="help-btn" class="btn ghost" title="Keyboard shortcuts and how this works">?</button>
 		<a class="btn ghost" href="https://github.com/johnmilley/Python-Music-Player" target="_blank" rel="noopener">Source</a>
@@ -37,7 +38,7 @@
 			<button id="help-close" class="btn ghost close" aria-label="Close">×</button>
 			<h2>Try it</h2>
 			<ul class="keys">
-				<li><b>Click an artist</b>, then an album, then <kbd>Enter</kbd> to play</li>
+				<li><b>Click an artist</b>, then an album, then a track to play it</li>
 				<li><kbd>p</kbd> play / pause, <kbd>&lt;</kbd> <kbd>&gt;</kbd> previous / next</li>
 				<li><kbd>Shift</kbd>+<kbd>M</kbd> max mode: big art and synced lyrics</li>
 				<li><kbd>0</kbd> lyrics pane, <kbd>Shift</kbd>+<kbd>D</kbd> light / dark</li>
@@ -45,6 +46,7 @@
 			</ul>
 			<h2>How this works</h2>
 			<p><a href="https://github.com/pithings/unkernel" target="_blank" rel="noopener">unkernel</a> runs the Linux kernel, compiled to WebAssembly, in this tab, with Alpine Linux on top. lp runs on it exactly as on a Linux desktop: Python 3, PyQt5, <code>just_playback</code> for audio and <code>mutagen</code> for tags. Its window is drawn by Qt for Wayland, and <a href="https://github.com/pithings/wland" target="_blank" rel="noopener">wland</a>, a Wayland compositor in WebAssembly, shows it here. Sound goes from the guest's ALSA device to Web Audio.</p>
+			<p>No sound? Check that the page isn't muted, and on an iPhone, that the silent switch is off if your iOS is older than 17.</p>
 			<p>This Linux machine has no internet connection, so lp's online features (lyrics and artwork lookup, podcasts, radio) can't reach their services here. The demo albums are original, generated for this page, and come with cover art and synced lyrics.</p>
 		</section>
 	</main>

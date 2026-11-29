@@ -12,7 +12,17 @@ const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getEleme
 const intro = $("intro"), loading = $("loading"), help = $("help");
 const stageText = $("stage-text"), stageDetail = $("stage-detail"), meter = $("meter"), status = $("status");
 const restartBtn = $<HTMLButtonElement>("restart");
-const audio = createAudioOut();
+// Sound. iOS mutes Web Audio with the silent switch unless the page says it plays media.
+const session = (navigator as unknown as { audioSession?: { type: string } }).audioSession;
+if (session) { try { session.type = "playback"; } catch { /* older Safari */ } }
+const soundBtn = $<HTMLButtonElement>("sound");
+const audio = createAudioOut({ onChange: (state) => { soundBtn.hidden = state !== "waiting"; } });
+soundBtn.onclick = () => audio.resume();
+// Taps and keys inside lp's window go to wland, which may keep them from the document, where
+// unkernel listens for the gesture browsers need before sound: catch them first, on window.
+for (const ev of ["pointerdown", "pointerup", "touchend", "click", "keydown"]) {
+	addEventListener(ev, () => { if (audio.state === "waiting" || audio.stats().state !== "running") audio.resume(); }, { capture: true });
+}
 let vm: KernelHandle | undefined;
 let wl: Wland | undefined;
 let running = false;
