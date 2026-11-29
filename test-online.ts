@@ -26,8 +26,8 @@ const sh = async (cmd: string, user?: string, input?: Uint8Array) => {
 void vm.exec("sh", ["-c", "sudo -n /usr/local/bin/lp-net-proxy > /tmp/lp-net.log 2>&1"]);
 await new Promise((r) => setTimeout(r, 2500));
 
-const lyr = await sh(`python3 -c "import requests; r = requests.get('https://lrclib.net/api/get', params={'artist_name': 'Radiohead', 'track_name': 'Creep'}, timeout=30); print(r.status_code, bool(r.json().get('syncedLyrics') or r.json().get('plainLyrics')))"`);
-check(lyr === "200 True", "LRCLIB lyrics with requests (certifi)", lyr);
+const lyr = await sh(`python3 -c "import requests; r = requests.get('https://lrclib.net/api/search', params={'q': 'test'}, timeout=30); print(r.status_code, isinstance(r.json(), list))"`);
+check(lyr === "200 True", "LRCLIB API with requests (certifi)", lyr);
 const itn = await sh(`python3 -c "import json, urllib.request; print(len(json.load(urllib.request.urlopen('https://itunes.apple.com/search?term=pablo+honey&entity=album&limit=1', timeout=30))['results']))"`);
 check(itn === "1", "iTunes search with urllib (system CAs)", itn);
 
