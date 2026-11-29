@@ -13,6 +13,16 @@
 		<span class="tag">a Python + Qt desktop music player, running on real Linux in this tab</span>
 		<span class="spacer"></span>
 		<span id="status"></span>
+		<span class="add-wrap">
+			<button id="add-music" class="btn" hidden title="Add your own music: it stays on your device">＋ Add music</button>
+			<span id="add-menu" class="menu" hidden>
+				<button id="add-files" class="btn ghost">Choose files…</button>
+				<button id="add-folder" class="btn ghost">Choose a folder…</button>
+				<small>or drop files or folders on the page. They stay on your device: nothing is uploaded.</small>
+			</span>
+		</span>
+		<input id="pick-files" type="file" multiple accept="audio/*,.mp3,.flac,.m4a,.ogg,.opus,.wav,.jpg,.jpeg,.png,.lrc" hidden>
+		<input id="pick-folder" type="file" webkitdirectory multiple hidden>
 		<button id="sound" class="btn primary" hidden>🔈 Tap for sound</button>
 		<button id="restart" class="btn" hidden>Restart lp</button>
 		<button id="help-btn" class="btn ghost" title="Keyboard shortcuts and how this works">?</button>
@@ -20,6 +30,8 @@
 	</header>
 	<main id="stage">
 		<div id="desktop"></div>
+		<div id="drop" hidden><div>Drop music to add it to lp</div></div>
+		<div id="toast" role="status" hidden></div>
 		<section id="intro" class="card">
 			<div class="disc big"></div>
 			<h1>lp</h1>
@@ -43,11 +55,12 @@
 				<li><kbd>Shift</kbd>+<kbd>M</kbd> max mode: big art and synced lyrics</li>
 				<li><kbd>0</kbd> lyrics pane, <kbd>Shift</kbd>+<kbd>D</kbd> light / dark</li>
 				<li><kbd>Ctrl</kbd>+<kbd>K</kbd> jump to any album, <kbd>?</kbd> every shortcut</li>
+				<li><b>＋ Add music</b> (or drop files on the page) to play your own: it's sorted into albums by its tags, and covers are found online. Nothing leaves your device.</li>
 			</ul>
 			<h2>How this works</h2>
 			<p><a href="https://github.com/pithings/unkernel" target="_blank" rel="noopener">unkernel</a> runs the Linux kernel, compiled to WebAssembly, in this tab, with Alpine Linux on top. lp runs on it exactly as on a Linux desktop: Python 3, PyQt5, <code>just_playback</code> for audio and <code>mutagen</code> for tags. Its window is drawn by Qt for Wayland, and <a href="https://github.com/pithings/wland" target="_blank" rel="noopener">wland</a>, a Wayland compositor in WebAssembly, shows it here. Sound goes from the guest's ALSA device to Web Audio.</p>
 			<p>No sound? Check that the page isn't muted, and on an iPhone, that the silent switch is off if your iOS is older than 17.</p>
-			<p>This Linux machine has no internet connection, so lp's online features (lyrics and artwork lookup, podcasts, radio) can't reach their services here. The demo albums are original, generated for this page, and come with cover art and synced lyrics.</p>
+			<p>This Linux machine has no internet connection of its own. For lyrics (LRCLIB) and artwork (iTunes), lp's HTTPS requests go to a small forwarder inside the machine, and the page fetches the real URLs for it, so those work as on a desktop. Podcasts and radio stay offline. The demo albums are original, generated for this page.</p>
 		</section>
 	</main>
 	<script type="module" src="./src/main.ts"></script>
