@@ -1,0 +1,25 @@
+{
+  "name": "longplay-demo",
+  "private": true,
+  "type": "module",
+  "description": "lp (a PyQt5 music player) running unmodified in the browser on unkernel + wland",
+  "scripts": {
+    "prepare-inputs": "node scripts/prepare.mjs",
+    "music": "python3 scripts/make-music.py",
+    "disk": "deno run -A build-disk.ts --fresh",
+    "build:all": "npm run prepare-inputs && npm run music && npm run disk && npm run build",
+    "dev": "vite",
+    "build": "vite build",
+    "serve": "node serve.mjs",
+    "typecheck": "tsc -p .",
+    "test": "deno run -A test-wayland.ts"
+  },
+  "dependencies": {
+    "unkernel": "0.2.0-261128-df6d726",
+    "wland": "0.1.0-261125-0023837"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
+  }
+}

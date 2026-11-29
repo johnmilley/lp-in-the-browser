@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>lp: a Linux music player, running in your browser</title>
+	<meta name="description" content="lp, a PyQt5 desktop music player, running unmodified on real Linux inside your browser (unkernel + wland).">
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e8457a'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='white' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='white'/%3E%3C/svg%3E">
+</head>
+<body>
+	<header id="bar">
+		<span class="logo"><span class="disc"></span><b>lp</b></span>
+		<span class="tag">a Python + Qt desktop music player, running on real Linux in this tab</span>
+		<span class="spacer"></span>
+		<span id="status"></span>
+		<button id="restart" class="btn" hidden>Restart lp</button>
+		<button id="help-btn" class="btn ghost" title="Keyboard shortcuts and how this works">?</button>
+		<a class="btn ghost" href="https://github.com/johnmilley/Python-Music-Player" target="_blank" rel="noopener">Source</a>
+	</header>
+	<main id="stage">
+		<div id="desktop"></div>
+		<section id="intro" class="card">
+			<div class="disc big"></div>
+			<h1>lp</h1>
+			<p class="lead">A desktop music player written in Python and Qt, for Linux. It's about to run <b>unmodified</b>, on a real Linux kernel, right here in your browser.</p>
+			<button id="start" class="btn primary big">Start lp</button>
+			<p class="small">Downloads a 77 MB Linux disk with Qt, Python, lp and two demo albums. Everything runs on your device; nothing is uploaded.</p>
+			<p id="unsupported" class="warn" hidden></p>
+		</section>
+		<section id="loading" class="card" hidden>
+			<div class="spinner"></div>
+			<p id="stage-text">Starting…</p>
+			<div class="meter"><i id="meter"></i></div>
+			<p id="stage-detail" class="small"></p>
+		</section>
+		<section id="help" class="card wide" hidden>
+			<button id="help-close" class="btn ghost close" aria-label="Close">×</button>
+			<h2>Try it</h2>
+			<ul class="keys">
+				<li><b>Click an artist</b>, then an album, then <kbd>Enter</kbd> to play</li>
+				<li><kbd>p</kbd> play / pause, <kbd>&lt;</kbd> <kbd>&gt;</kbd> previous / next</li>
+				<li><kbd>Shift</kbd>+<kbd>M</kbd> max mode: big art and synced lyrics</li>
+				<li><kbd>0</kbd> lyrics pane, <kbd>Shift</kbd>+<kbd>D</kbd> light / dark</li>
+				<li><kbd>Ctrl</kbd>+<kbd>K</kbd> jump to any album, <kbd>?</kbd> every shortcut</li>
+			</ul>
+			<h2>How this works</h2>
+			<p><a href="https://github.com/pithings/unkernel" target="_blank" rel="noopener">unkernel</a> runs the Linux kernel, compiled to WebAssembly, in this tab, with Alpine Linux on top. lp runs on it exactly as on a Linux desktop: Python 3, PyQt5, <code>just_playback</code> for audio and <code>mutagen</code> for tags. Its window is drawn by Qt for Wayland, and <a href="https://github.com/pithings/wland" target="_blank" rel="noopener">wland</a>, a Wayland compositor in WebAssembly, shows it here. Sound goes from the guest's ALSA device to Web Audio.</p>
+			<p>This Linux machine has no internet connection, so lp's online features (lyrics and artwork lookup, podcasts, radio) can't reach their services here. The demo albums are original, generated for this page, and come with cover art and synced lyrics.</p>
+		</section>
+	</main>
+	<script type="module" src="./src/main.ts"></script>
+</body>
+</html>

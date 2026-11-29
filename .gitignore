@@ -1,0 +1,9 @@
+node_modules/
+dist/
+build/
+out/
+vendor/
+music/
+site/public/disk/
+site/public/distros/
+*.log
